@@ -1,0 +1,30 @@
+@model WebApplication6.Models.Event_BCS240034
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>@Model.Name</h2>
+<p><strong>Category:</strong> @Model.EventCategory?.Name</p>
+<p><strong>When:</strong> @Model.StartDate.ToLocalTime() - @Model.EndDate.ToLocalTime()</p>
+<p><strong>Location:</strong> @Model.Location</p>
+<p>@Model.Description</p>
+
+<h4>Images</h4>
+@if (Model.EventImages != null && Model.EventImages.Any()) {
+    <div class="row">
+    @foreach(var img in Model.EventImages) {
+        <div class="col-md-4">
+            <img src="@img.ImageUrl" class="img-fluid" />
+            <p>
+                @(img.IsThumbnail?"[Thumbnail]":"")
+            </p>
+            <p><a class="btn btn-sm btn-danger" href="/EventImages/Delete/@img.Id">Delete</a></p>
+        </div>
+    }
+    </div>
+} else {
+    <p>No images.</p>
+}
+
+<p><a class="btn btn-primary" href="/EventImages/Create?eventId=@Model.Id">Add Image</a></p>
+
+<p><a class="btn btn-secondary" href="/Events">Back to list</a></p>

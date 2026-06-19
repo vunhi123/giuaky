@@ -1,0 +1,44 @@
+@model WebApplication6.Models.Event_BCS240034
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Create Event</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Price</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">StartDate</label>
+        <input asp-for="StartDate" type="datetime-local" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">EndDate</label>
+        <input asp-for="EndDate" type="datetime-local" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Location</label>
+        <input asp-for="Location" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select asp-for="EventCategoryId" class="form-select">
+            <option value="">-- choose --</option>
+            @foreach(var c in (List<WebApplication6.Models.EventCategory_BCS240034>)ViewData["Categories"]) {
+                <option value="@c.Id">@c.Name</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <button class="btn btn-primary">Create</button>
+    <a class="btn btn-secondary" href="/Events">Cancel</a>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+</form>

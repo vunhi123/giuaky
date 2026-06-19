@@ -1,0 +1,18 @@
+@model IEnumerable<WebApplication6.Models.EventCategory_BCS240034>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Event Categories</h2>
+<p><a class="btn btn-success" href="/EventCategories/Create">Create Category</a></p>
+<table class="table">
+    <thead><tr><th>Name</th><th>Description</th><th></th></tr></thead>
+    <tbody>
+    @foreach(var c in Model) {
+        <tr>
+            <td>@c.Name</td>
+            <td>@c.Description</td>
+            <td><a class="btn btn-sm btn-danger" href="/EventCategories/Delete/@c.Id">Delete</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

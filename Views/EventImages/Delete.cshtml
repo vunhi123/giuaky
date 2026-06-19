@@ -1,0 +1,14 @@
+@model WebApplication6.Models.EventImage_BCS240034
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Delete Image</h2>
+<div>
+    <img src="@Model.ImageUrl" class="img-fluid" />
+    <p>Is thumbnail: @Model.IsThumbnail</p>
+</div>
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger">Delete</button>
+    <a class="btn btn-secondary" href="/Events/Details/@Model.EventId">Cancel</a>
+</form>
